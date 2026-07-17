@@ -53,6 +53,28 @@
       padding: 0.15rem 0;
       color: #333;
     }
+    #stats-section {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    #stats-section h2 {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+    #stats-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+    }
+    #stats-table td {
+      padding: 0.15rem 0.75rem;
+      font-size: 1rem;
+      color: #333;
+    }
+    #stats-table td:first-child {
+      text-align: right;
+      color: #555;
+    }
   </style>
 </head>
 <body>
@@ -63,16 +85,31 @@
     <h2>Recent flips:</h2>
     <ul id="history-list"></ul>
   </div>
+  <div id="stats-section">
+    <h2>Stats:</h2>
+    <table id="stats-table">
+      <tr><td>Total flips:</td><td id="stat-total">0</td></tr>
+      <tr><td>Heads:</td><td id="stat-heads">0</td></tr>
+      <tr><td>Tails:</td><td id="stat-tails">0</td></tr>
+    </table>
+  </div>
   <script>
     async function flipCoin() {
       const flipRes = await fetch('/flip');
       const flipData = await flipRes.json();
       document.getElementById('result').textContent = flipData.result;
 
-      const histRes = await fetch('/history');
-      const histData = await histRes.json();
+      const [histData, statsData] = await Promise.all([
+        fetch('/history').then(r => r.json()),
+        fetch('/stats').then(r => r.json())
+      ]);
+
       const list = document.getElementById('history-list');
       list.innerHTML = histData.history.map(r => `<li>${r}</li>`).join('');
+
+      document.getElementById('stat-total').textContent = statsData.total;
+      document.getElementById('stat-heads').textContent = statsData.heads;
+      document.getElementById('stat-tails').textContent = statsData.tails;
     }
   </script>
 </body>
