@@ -75,6 +75,11 @@
       text-align: right;
       color: #555;
     }
+    #reset-btn {
+      margin-top: 1.5rem;
+      background: #e05c5c;
+    }
+    #reset-btn:hover { background: #c0392b; }
   </style>
 </head>
 <body>
@@ -95,6 +100,7 @@
       <tr><td>Longest streak:</td><td id="stat-longest-streak">—</td></tr>
     </table>
   </div>
+  <button id="reset-btn" onclick="resetAll()">Reset</button>
   <script>
     async function flipCoin() {
       const flipRes = await fetch('/flip');
@@ -115,6 +121,16 @@
       const fmt = s => s.value ? `${s.value} × ${s.count}` : '—';
       document.getElementById('stat-current-streak').textContent = fmt(statsData.currentStreak);
       document.getElementById('stat-longest-streak').textContent = fmt(statsData.longestStreak);
+    }
+    async function resetAll() {
+      await fetch('/reset', { method: 'POST' });
+      document.getElementById('result').textContent = '';
+      document.getElementById('history-list').innerHTML = '';
+      document.getElementById('stat-total').textContent = '0';
+      document.getElementById('stat-heads').textContent = '0';
+      document.getElementById('stat-tails').textContent = '0';
+      document.getElementById('stat-current-streak').textContent = '—';
+      document.getElementById('stat-longest-streak').textContent = '—';
     }
   </script>
 </body>
