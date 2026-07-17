@@ -80,6 +80,19 @@
       background: #e05c5c;
     }
     #reset-btn:hover { background: #c0392b; }
+    #auto-btn {
+      margin-top: 0.75rem;
+      background: #27ae60;
+    }
+    #auto-btn:hover { background: #1e8449; }
+    #auto-btn.running { background: #e67e22; }
+    #auto-btn.running:hover { background: #ca6f1e; }
+    #auto-indicator {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #e67e22;
+      min-height: 1.2rem;
+    }
   </style>
 </head>
 <body>
@@ -101,7 +114,11 @@
     </table>
   </div>
   <button id="reset-btn" onclick="resetAll()">Reset</button>
+  <button id="auto-btn" onclick="toggleAutoFlip()">Start Auto-Flip</button>
+  <div id="auto-indicator"></div>
   <script>
+    let autoInterval = null;
+
     async function flipCoin() {
       const flipRes = await fetch('/flip');
       const flipData = await flipRes.json();
@@ -122,7 +139,34 @@
       document.getElementById('stat-current-streak').textContent = fmt(statsData.currentStreak);
       document.getElementById('stat-longest-streak').textContent = fmt(statsData.longestStreak);
     }
+
+    function toggleAutoFlip() {
+      const btn = document.getElementById('auto-btn');
+      const indicator = document.getElementById('auto-indicator');
+      if (autoInterval) {
+        clearInterval(autoInterval);
+        autoInterval = null;
+        btn.textContent = 'Start Auto-Flip';
+        btn.classList.remove('running');
+        indicator.textContent = '';
+      } else {
+        autoInterval = setInterval(flipCoin, 2000);
+        btn.textContent = 'Stop Auto-Flip';
+        btn.classList.add('running');
+        indicator.textContent = '🔄 Running';
+        flipCoin();
+      }
+    }
+
     async function resetAll() {
+      if (autoInterval) {
+        clearInterval(autoInterval);
+        autoInterval = null;
+        const btn = document.getElementById('auto-btn');
+        btn.textContent = 'Start Auto-Flip';
+        btn.classList.remove('running');
+        document.getElementById('auto-indicator').textContent = '';
+      }
       await fetch('/reset', { method: 'POST' });
       document.getElementById('result').textContent = '';
       document.getElementById('history-list').innerHTML = '';
