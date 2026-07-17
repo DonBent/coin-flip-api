@@ -91,6 +91,8 @@
       <tr><td>Total flips:</td><td id="stat-total">0</td></tr>
       <tr><td>Heads:</td><td id="stat-heads">0</td></tr>
       <tr><td>Tails:</td><td id="stat-tails">0</td></tr>
+      <tr><td>Current streak:</td><td id="stat-current-streak">—</td></tr>
+      <tr><td>Longest streak:</td><td id="stat-longest-streak">—</td></tr>
     </table>
   </div>
   <script>
@@ -110,6 +112,9 @@
       document.getElementById('stat-total').textContent = statsData.total;
       document.getElementById('stat-heads').textContent = statsData.heads;
       document.getElementById('stat-tails').textContent = statsData.tails;
+      const fmt = s => s.value ? `${s.value} × ${s.count}` : '—';
+      document.getElementById('stat-current-streak').textContent = fmt(statsData.currentStreak);
+      document.getElementById('stat-longest-streak').textContent = fmt(statsData.longestStreak);
     }
   </script>
 </body>
