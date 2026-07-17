@@ -44,6 +44,14 @@ app.get('/stats', (req, res) => {
   });
 });
 
+app.post('/reset', (req, res) => {
+  flipHistory.length = 0;
+  stats.total = 0; stats.heads = 0; stats.tails = 0;
+  currentStreak.value = null; currentStreak.count = 0;
+  longestStreak.value = null; longestStreak.count = 0;
+  res.json({ ok: true, message: 'All data reset' });
+});
+
 app.listen(PORT, () => {
   console.log(`Coin flip server running on port ${PORT}`);
 });
