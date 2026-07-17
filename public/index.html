@@ -33,17 +33,46 @@
       text-transform: capitalize;
       min-height: 2.5rem;
     }
+    #history-section {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    #history-section h2 {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+    #history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    #history-list li {
+      font-size: 1rem;
+      text-transform: capitalize;
+      padding: 0.15rem 0;
+      color: #333;
+    }
   </style>
 </head>
 <body>
   <h1>🪙 Coin Flip</h1>
   <button onclick="flipCoin()">Flip Coin</button>
   <div id="result"></div>
+  <div id="history-section">
+    <h2>Recent flips:</h2>
+    <ul id="history-list"></ul>
+  </div>
   <script>
     async function flipCoin() {
-      const res = await fetch('/flip');
-      const data = await res.json();
-      document.getElementById('result').textContent = data.result;
+      const flipRes = await fetch('/flip');
+      const flipData = await flipRes.json();
+      document.getElementById('result').textContent = flipData.result;
+
+      const histRes = await fetch('/history');
+      const histData = await histRes.json();
+      const list = document.getElementById('history-list');
+      list.innerHTML = histData.history.map(r => `<li>${r}</li>`).join('');
     }
   </script>
 </body>
