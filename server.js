@@ -52,6 +52,10 @@ app.post('/reset', (req, res) => {
   res.json({ ok: true, message: 'All data reset' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Coin flip server running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Coin flip server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
